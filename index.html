@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicholas Moore | Business Analytics Portfolio</title>
+<meta name="description" content="Data analytics portfolio of Nicholas Moore, MS Business Analytics student at the University of Houston: clustering, PCA, regression, classification and text mining projects in R.">
+<style>
+  :root{
+    --ink:#14213d; --body:#3b4252; --muted:#6b7280; --line:#e5e7eb;
+    --bg:#f7f8fa; --card:#ffffff; --accent:#c8102e; --accent-soft:#fdecee; --tag:#eef2f7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--body);background:var(--bg);line-height:1.6;font-size:16px}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{background:var(--ink);color:#fff;padding:64px 0 56px}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f4a3ad;font-weight:600}
+  h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:10px 0 14px;letter-spacing:-.01em}
+  .tagline{font-size:18px;color:#d5dbe6;max-width:760px}
+  .contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;
+       font-size:15px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.35);color:#fff}
+  .btn:hover{background:rgba(255,255,255,.1)}
+  .btn.primary{background:var(--accent);border-color:var(--accent)}
+  .btn.primary:hover{background:#a50d26}
+
+  /* Sections */
+  section{padding:56px 0 8px}
+  h2{font-size:26px;color:var(--ink);margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:28px}
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
+  .about p{margin-bottom:12px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .panel h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+  .skills{display:flex;flex-wrap:wrap;gap:8px}
+  .skill{background:var(--tag);color:var(--ink);font-size:14px;padding:5px 11px;border-radius:999px}
+  .edu{margin-top:18px;font-size:15px}
+  .edu strong{color:var(--ink)}
+
+  /* Projects */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+        display:flex;flex-direction:column;transition:box-shadow .15s, transform .15s}
+  .card:hover{box-shadow:0 10px 28px rgba(20,33,61,.10);transform:translateY(-2px)}
+  .thumb{display:block;aspect-ratio:16/10;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .num{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+  .card h3{font-size:20px;color:var(--ink);line-height:1.25;margin:4px 0 8px}
+  .card h3 a{text-decoration:none}
+  .card h3 a:hover{color:var(--accent)}
+  .problem{font-size:15px;margin-bottom:12px}
+  .result{background:var(--accent-soft);border-left:3px solid var(--accent);padding:9px 12px;border-radius:6px;
+          font-size:14.5px;color:var(--ink);margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .tag{background:var(--tag);font-size:12.5px;padding:3px 9px;border-radius:999px;color:var(--ink)}
+  .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:16px;font-size:14.5px;font-weight:600}
+  .links a{color:var(--accent);text-decoration:none}
+  .links a:hover{text-decoration:underline}
+  .team{font-size:13px;color:var(--muted);margin:-4px 0 10px}
+  .demo{font-size:12px;font-weight:600;color:#8a5a00;background:#fff4d6;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+
+  .rubric{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+  .rubric div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14.5px}
+  .rubric strong{display:block;color:var(--ink);font-size:15px}
+
+  footer{margin-top:64px;padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:860px){
+    .about,.grid{grid-template-columns:1fr}
+    .rubric{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:520px){ .rubric{grid-template-columns:1fr} header{padding:48px 0 40px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Business Analytics Portfolio</div>
+    <h1>Nicholas Moore</h1>
+    <p class="tagline">MS Business Analytics student at the University of Houston who turns data into business insights, combining analytical rigor with clear communication to support smarter, data-driven decisions.</p>
+    <div class="contact">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/nicholas-moore-h1213" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="mailto:Nicholas.Moore1213@gmail.com">Email</a>
+      <a class="btn" href="https://github.com/nicholasmoore2028" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p>I'm a first-generation college graduate pursuing an MS in Business Analytics at the University of Houston's C.T. Bauer College of Business. I hold a BA in Economics with a Business minor from The University of Texas at Austin.</p>
+      <p>My work focuses on framing a business problem, preparing messy data, choosing a model that fits the decision, and explaining the results so they can be acted on. I'm especially interested in supply chain and operations analytics, business intelligence, and FP&amp;A. I'll join Sysco as a Supply Chain Finance intern in Summer 2027.</p>
+      <p>Each project below follows the same structure: <strong>problem, data, methods, outputs, limitations, and whether the problem was solved.</strong></p>
+    </div>
+    <div class="panel">
+      <h3>Methods &amp; Tools</h3>
+      <div class="skills">
+        <span class="skill">R</span><span class="skill">R Markdown</span><span class="skill">tidyverse / dplyr</span>
+        <span class="skill">ggplot2</span><span class="skill">caret</span><span class="skill">SQL</span>
+        <span class="skill">Excel</span><span class="skill">K-means clustering</span><span class="skill">PCA</span>
+        <span class="skill">Linear regression</span><span class="skill">Logistic regression</span><span class="skill">KNN</span>
+        <span class="skill">Cross-validation</span><span class="skill">Text mining</span><span class="skill">Sentiment analysis</span>
+        <span class="skill">Data visualization</span>
+      </div>
+      <div class="edu">
+        <strong>MS Business Analytics</strong>, University of Houston, Bauer, expected May 2028<br>
+        <strong>BA Economics</strong>, Business minor, UT Austin, 2026
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Ordered from most to least business impact. Click any project for the full write-up, R code, report and data source.</p>
+
+    <div class="grid">
+
+      <article class="card">
+        <a class="thumb" href="https://github.com/nicholasmoore2028/credit-card-segmentation"><img src="assets/credit-card-segmentation.jpg" alt="Table of five credit card customer segments and strategies"></a>
+        <div class="body">
+          <div class="num">Project 01 · Final Project</div>
+          <h3><a href="https://github.com/nicholasmoore2028/credit-card-segmentation">Credit Card Customer Segmentation</a></h3>
+          <p class="problem">A card issuer treats all 8,950 customers the same. I used PCA to find the main behavior patterns, then k-means to group customers into segments with a targeted strategy for each.</p>
+          <div class="result"><strong>Result:</strong> 5 actionable segments. 43.6% of customers barely use their card, the biggest revenue opportunity.</div>
+          <div class="tags"><span class="tag">PCA</span><span class="tag">K-means</span><span class="tag">Silhouette / elbow</span><span class="tag">factoextra</span></div>
+          <div class="links">
+            <a href="https://github.com/nicholasmoore2028/credit-card-segmentation">Project →</a>
+            <a href="https://github.com/nicholasmoore2028/credit-card-segmentation/blob/main/report/credit-card-segmentation-report.pdf">Report</a>
+            <a href="https://github.com/nicholasmoore2028/credit-card-segmentation/blob/main/slides/credit-card-segmentation-slides.pdf">Slides</a>
+            <a href="https://www.kaggle.com/datasets/arjunbhasin2013/ccdata" target="_blank" rel="noopener">Data</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="https://github.com/nicholasmoore2028/heart-disease-classification"><img src="assets/heart-disease-classification.jpg" alt="Bar chart comparing logistic regression and KNN accuracy, sensitivity and specificity"></a>
+        <div class="body">
+          <div class="num">Project 02</div>
+          <h3><a href="https://github.com/nicholasmoore2028/heart-disease-classification">Heart Disease Screening</a></h3>
+          <p class="problem">A hospital needs to flag high-risk patients from routine clinical measurements. I compared logistic regression and KNN, prioritizing sensitivity, since missing a sick patient is the costliest error.</p>
+          <div class="result"><strong>Result:</strong> 83.3% accuracy; logistic regression caught 81.8% of sick patients and explains which risk factors matter.</div>
+          <div class="tags"><span class="tag">Logistic regression</span><span class="tag">KNN</span><span class="tag">Sensitivity / specificity</span></div>
+          <div class="links">
+            <a href="https://github.com/nicholasmoore2028/heart-disease-classification">Project →</a>
+            <a href="https://github.com/nicholasmoore2028/heart-disease-classification/blob/main/report/heart-disease-report.pdf">Report</a>
+            <a href="https://archive.ics.uci.edu/dataset/45/heart+disease" target="_blank" rel="noopener">Data</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="https://github.com/nicholasmoore2028/fuel-economy-prediction"><img src="assets/fuel-economy-prediction.jpg" alt="Bar chart of RMSE for KNN and linear regression"></a>
+        <div class="body">
+          <div class="num">Project 03</div>
+          <h3><a href="https://github.com/nicholasmoore2028/fuel-economy-prediction">Fleet Fuel Economy Prediction</a></h3>
+          <p class="problem">Fuel is a top cost for vehicle fleets. Using 44,949 EPA vehicle records, I predicted combined MPG from vehicle specs to guide fleet purchasing.</p>
+          <div class="result"><strong>Result:</strong> KNN predicted MPG within about 1.4 MPG (R² = 0.84); regression showed each extra liter of engine size costs about 2.1 MPG.</div>
+          <div class="tags"><span class="tag">Linear regression</span><span class="tag">KNN regression</span><span class="tag">Feature engineering</span><span class="tag">RMSE / MAE</span></div>
+          <div class="links">
+            <a href="https://github.com/nicholasmoore2028/fuel-economy-prediction">Project →</a>
+            <a href="https://github.com/nicholasmoore2028/fuel-economy-prediction/blob/main/report/fuel-economy-report.pdf">Report</a>
+            <a href="https://www.fueleconomy.gov/feg/download.shtml" target="_blank" rel="noopener">Data</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="https://github.com/nicholasmoore2028/household-power-regression"><img src="assets/household-power-regression.jpg" alt="Slide showing seasonal electricity use boxplot and monthly trend"></a>
+        <div class="body">
+          <div class="num">Project 04 · Group Project</div>
+          <h3><a href="https://github.com/nicholasmoore2028/household-power-regression">Daily Electricity Demand Forecasting</a></h3>
+          <p class="team">With Cody Conrad</p>
+          <p class="problem">Utilities must forecast daily demand. We turned 2 million minute-level readings into daily totals and modeled demand from prior-day usage, season and weekends.</p>
+          <div class="result"><strong>Result:</strong> Adjusted R² of 47.8% and a test RMSE of 5.96 kWh; winter demand is nearly double summer demand.</div>
+          <div class="tags"><span class="tag">EDA</span><span class="tag">Multiple regression</span><span class="tag">Time-based split</span><span class="tag">lubridate</span></div>
+          <div class="links">
+            <a href="https://github.com/nicholasmoore2028/household-power-regression">Project →</a>
+            <a href="https://github.com/nicholasmoore2028/household-power-regression/blob/main/report/household-power-report.pdf">Report</a>
+            <a href="https://github.com/nicholasmoore2028/household-power-regression/blob/main/slides/household-power-slides.pdf">Slides</a>
+            <a href="https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption" target="_blank" rel="noopener">Data</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="https://github.com/nicholasmoore2028/student-performance-knn"><img src="assets/student-performance-knn.jpg" alt="Stacked bar chart of pass rate by number of past class failures"></a>
+        <div class="body">
+          <div class="num">Project 05</div>
+          <h3><a href="https://github.com/nicholasmoore2028/student-performance-knn">Early Warning for At-Risk Students</a></h3>
+          <p class="problem">Schools learn who is failing math only when it's too late. I built a KNN model using only start-of-year information to flag at-risk students for tutoring.</p>
+          <div class="result"><strong>Result:</strong> Lowering the flag threshold to 30% caught 49% of failing students, up from 10% at the default.</div>
+          <div class="tags"><span class="tag">KNN</span><span class="tag">Repeated CV</span><span class="tag">Threshold tuning</span><span class="tag">caret</span></div>
+          <div class="links">
+            <a href="https://github.com/nicholasmoore2028/student-performance-knn">Project →</a>
+            <a href="https://github.com/nicholasmoore2028/student-performance-knn/blob/main/report/student-performance-knn-report.pdf">Report</a>
+            <a href="https://archive.ics.uci.edu/dataset/320/student+performance" target="_blank" rel="noopener">Data</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="https://github.com/nicholasmoore2028/life-expectancy-kmeans"><img src="assets/life-expectancy-kmeans.jpg" alt="Cluster plot of countries in three k-means groups"></a>
+        <div class="body">
+          <div class="num">Project 06</div>
+          <h3><a href="https://github.com/nicholasmoore2028/life-expectancy-kmeans">Country Health &amp; Development Profiles</a></h3>
+          <p class="problem">I clustered 155 countries on economic, health and education indicators, holding life expectancy back to test whether the profiles matter.</p>
+          <div class="result"><strong>Result:</strong> 3 clusters with a 20-year life expectancy gap; similar health spending, very different outcomes.</div>
+          <div class="tags"><span class="tag">K-means</span><span class="tag">Gap statistic</span><span class="tag">Log transforms</span></div>
+          <div class="links">
+            <a href="https://github.com/nicholasmoore2028/life-expectancy-kmeans">Project →</a>
+            <a href="https://github.com/nicholasmoore2028/life-expectancy-kmeans/blob/main/report/life-expectancy-kmeans-report.pdf">Report</a>
+            <a href="https://www.kaggle.com/datasets/kumarajarshi/life-expectancy-who" target="_blank" rel="noopener">Data</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="https://github.com/nicholasmoore2028/wdbc-pca"><img src="assets/wdbc-pca.jpg" alt="Scree plot of explained variance by principal component"></a>
+        <div class="body">
+          <div class="num">Project 07</div>
+          <h3><a href="https://github.com/nicholasmoore2028/wdbc-pca">Breast Cancer Tumor Features</a></h3>
+          <p class="problem">Doctors review 30 overlapping measurements per tumor. I used PCA to reduce them to a few components and find which cell features matter most.</p>
+          <div class="result"><strong>Result:</strong> 2 components explain 63% and 6 explain 89%; cell size and edge shape drive the differences.</div>
+          <div class="tags"><span class="tag">PCA</span><span class="tag">Dimension reduction</span><span class="tag">FactoMineR</span></div>
+          <div class="links">
+            <a href="https://github.com/nicholasmoore2028/wdbc-pca">Project →</a>
+            <a href="https://github.com/nicholasmoore2028/wdbc-pca/blob/main/report/wdbc-pca-report.pdf">Report</a>
+            <a href="https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic" target="_blank" rel="noopener">Data</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="https://github.com/nicholasmoore2028/recipe-review-text-mining"><img src="assets/recipe-review-text-mining.jpg" alt="Word cloud of stemmed recipe review terms"></a>
+        <div class="body">
+          <div class="num">Project 08</div>
+          <h3><a href="https://github.com/nicholasmoore2028/recipe-review-text-mining">Recipe Review Text Mining</a><span class="demo">Method demo</span></h3>
+          <p class="problem">A full text-mining pipeline: cleaning, term frequency, word associations, and sentiment with three lexicons plus NRC emotions.</p>
+          <div class="result"><strong>Note:</strong> the class dataset has only 2 unique reviews, so this shows the method rather than business conclusions.</div>
+          <div class="tags"><span class="tag">Text mining</span><span class="tag">Sentiment analysis</span><span class="tag">tm</span><span class="tag">syuzhet</span></div>
+          <div class="links">
+            <a href="https://github.com/nicholasmoore2028/recipe-review-text-mining">Project →</a>
+            <a href="https://github.com/nicholasmoore2028/recipe-review-text-mining/blob/main/report/recipe-text-mining-report.pdf">Report</a>
+            <a href="https://github.com/nicholasmoore2028/recipe-review-text-mining/blob/main/data/Recipes20.csv">Data</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How each project is documented</h2>
+    <p class="sub">Every project README covers the same six areas.</p>
+    <div class="rubric">
+      <div><strong>1. Problem Statement</strong>The business problem being solved</div>
+      <div><strong>2. Data</strong>Source link and description</div>
+      <div><strong>3. Data Mining Operations</strong>Wrangling, modeling, algorithm, libraries, and why</div>
+      <div><strong>4. Model Outputs</strong>Visualizations and insights</div>
+      <div><strong>5. Limitations</strong>Challenges and how they affect results</div>
+      <div><strong>6. Was It Solved?</strong>An honest verdict on the outcome</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nicholas Moore · Houston, TX</span>
+    <span><a href="mailto:Nicholas.Moore1213@gmail.com">Nicholas.Moore1213@gmail.com</a> · <a href="https://www.linkedin.com/in/nicholas-moore-h1213" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
