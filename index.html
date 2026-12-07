@@ -41,7 +41,8 @@
   .skill{background:var(--tag);color:var(--ink);font-size:14px;padding:5px 11px;border-radius:999px}
   .edu{margin-top:18px;font-size:15px}
   .edu strong{color:var(--ink)}
-  .cert-head{margin-top:22px}
+  .cert-head{margin-top:22px;scroll-margin-top:40px}
+  .cert-head:target + .cert{background:var(--accent-soft);border-radius:8px;padding:8px 10px;margin:0 -10px;transition:background .3s}
   .cert{font-size:15px}
   .cert strong{color:var(--ink)}
   .cert-detail{color:var(--muted);font-size:14px}
@@ -94,6 +95,7 @@
     <p class="tagline">MS Business Analytics student at the University of Houston who turns data into business insights, combining analytical rigor with clear communication to support smarter, data-driven decisions.</p>
     <div class="contact">
       <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="#certifications">Certifications</a>
       <a class="btn" href="https://www.linkedin.com/in/nicholas-moore-h1213" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="mailto:Nicholas.Moore1213@gmail.com">Email</a>
       <a class="btn" href="https://github.com/nicholasmoore2028" target="_blank" rel="noopener">GitHub</a>
@@ -124,7 +126,7 @@
         <strong>MS Business Analytics</strong>, University of Houston, Bauer, expected May 2028<br>
         <strong>BA Economics</strong>, Business minor, UT Austin, 2026
       </div>
-      <h3 class="cert-head">Certifications</h3>
+      <h3 class="cert-head" id="certifications">Certifications</h3>
       <div class="cert">
         <strong>Power BI Fundamentals</strong><br>
         Energy Data Analytics Academy · Oct 2026<br>
